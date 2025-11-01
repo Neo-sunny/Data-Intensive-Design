@@ -1,4 +1,4 @@
-# Chapter 3: Storage and Retrieval - Summary
+#  Storage and Retrieval 
 ## Designing Data-Intensive Applications by Martin Kleppmann
 
 ---
@@ -43,10 +43,10 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │                   SSTable Structure                         │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  File: sstable-001.db                                      │
-│  ┌──────────────┬──────────────┬──────────────┐           │
-│  │ Key: apple   │ Key: banana  │ Key: cherry  │           │
-│  │ Value: red   │ Value: yellow│ Value: red   │           │
+│  File: sstable-001.db                                       │
+│  ┌──────────────┬──────────────┬──────────────┐             │
+│  │ Key: apple   │ Key: banana  │ Key: cherry  │             │
+│  │ Value: red   │ Value: yellow│ Value: red   │             │
 │  └──────────────┴──────────────┴──────────────┘           │
 │         │              │              │                   │
 │    Byte: 0        Byte: 50       Byte: 100               │
@@ -84,7 +84,7 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │  │  [Sequential write = Fast!]        │                    │
 │  └────────────────────────────────────┘                    │
 │                                                             │
-│  STEP 3: Clear memtable, start fresh                       │
+│  STEP 3: Clear memtable, start fresh                        │
 └─────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────┐
@@ -116,7 +116,7 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │                                                             │
 │  Key Points:                                               │
 │  • Newer values overwrite older ones                        │
-│  • Merge sort algorithm (O(n) efficiency)                  │
+│  • Merge sort algorithm (O(n) efficiency)                   │
 │  • Removes duplicates and deleted keys                      │
 └─────────────────────────────────────────────────────────────┘
 
@@ -124,7 +124,7 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │                  Read Operation Process                     │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  Query: Get value for key "banana"                         │
+│  Query: Get value for key "banana"                          │
 │                                                             │
 │  STEP 1: Check Memtable (Most Recent)                      │
 │  ┌─────────────┐                                           │
@@ -160,10 +160,10 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │                                                             │
 │                    WRITE PATH                               │
 │                         │                                   │
-│                    ┌────▼────┐                             │
+│                    ┌────▼────┐                              │
 │                    │  WAL    │ (Write-Ahead Log)           │
 │                    │ (disk)  │ (for crash recovery)         │
-│                    └────┬────┘                             │
+│                    └────┬────┘                              │
 │                         │                                   │
 │                    ┌────▼────┐                             │
 │                    │Memtable │ (in-memory, sorted tree)     │
@@ -175,7 +175,7 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │                    │Level 0  │                             │
 │                    └────┬────┘                             │
 │                         │ (compaction)                      │
-│                    ┌────▼────┐                             │
+│                    ┌────▼────┐                              │
 │                    │SSTable  │                              │
 │                    │Level 1  │                             │
 │                    └─────────┘                             │
@@ -188,7 +188,7 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │            ┌────────────┼────────────┐                     │
 │            │            │            │                      │
 │      ┌─────▼───┐  ┌────▼────┐  ┌───▼────┐                │
-│      │Memtable │→ │SST L0   │→ │SST L1  │                │
+│      │Memtable │→ │SST L0   │→ │SST L1  │                 │
 │      │(check)  │  │(newest) │  │(older)  │                │
 │      └─────────┘  └─────────┘  └─────────┘                │
 │                                                             │
@@ -450,7 +450,7 @@ Chapter 3 explores how databases store data on disk and retrieve it efficiently.
 │      │ │                                                   │
 │  ┌───▼───┐                                                 │
 │  │ LEAF  │                                                 │
-│  │[45,46]│ ← Found! Return data                           │
+│  │[45,46]│ ← Found! Return data                            │
 │  └───────┘                                                 │
 │                                                             │
 │  Time Complexity: O(log n)                                  │
